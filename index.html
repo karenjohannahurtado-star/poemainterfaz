@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El burro flautista — poema interfaz de Tomás de Iriarte</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- Textura de papel: fibras, manchas suaves y sombra corta de pieza recortada -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="papel" x="-8%" y="-8%" width="118%" height="125%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="fino"/>
+      <feColorMatrix in="fino" type="matrix" values="0 0 0 0 .20  0 0 0 0 .13  0 0 0 0 .08  0 0 0 .75 -.27" result="manchas"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .6" numOctaves="2" seed="3" result="fibra"/>
+      <feColorMatrix in="fibra" type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .5 -.2" result="claras"/>
+      <feComposite in="manchas" in2="SourceAlpha" operator="in" result="m2"/>
+      <feComposite in="claras" in2="SourceAlpha" operator="in" result="c2"/>
+      <feMerge result="pieza"><feMergeNode in="SourceGraphic"/><feMergeNode in="m2"/><feMergeNode in="c2"/></feMerge>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="desenfoque"/>
+      <feOffset in="desenfoque" dx="0" dy="1.8" result="desplazada"/>
+      <feFlood flood-color="#2A1A10" flood-opacity=".42"/>
+      <feComposite in2="desplazada" operator="in" result="sombra"/>
+      <feMerge><feMergeNode in="sombra"/><feMergeNode in="pieza"/></feMerge>
+    </filter>
+    <linearGradient id="pasto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA256"/><stop offset="1" stop-color="#5E7439"/></linearGradient>
+  </defs>
+</svg>
+
+<!-- Herramientas de accesibilidad: siempre visibles -->
+<nav class="barra" aria-label="Herramientas de la experiencia">
+  <a href="#poema-completo" id="verPoema" class="boton-barra">Leer el poema completo</a>
+  <button type="button" id="sonido" class="boton-barra">Silenciar sonido</button>
+</nav>
+<p id="giro">Para ver mejor la escena, gira tu celular.</p>
+<p class="solo-lector" id="anuncio" aria-live="polite"></p>
+
+<div id="app" class="sin-poema">
+  <div id="izq">
+    <section id="escena" aria-label="Escena ilustrada e interactiva del poema">
+      <div id="solwrap" class="mover">
+        <svg id="arcos" viewBox="-60 -60 120 120" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-linecap="round" opacity=".75">
+          <path d="M-44 -4 A44 44 0 0 1 -6 -44"/><path d="M-52 10 A53 53 0 0 1 -14 -52"/><path d="M40 14 A42 42 0 0 1 6 42"/>
+        </svg>
+        <div id="sol"></div>
+      </div>
+
+      <div class="lejos mover"><svg viewBox="0 0 1000 400" preserveAspectRatio="none"><path filter="url(#papel)" d="M0 400 L0 220 C120 140 220 190 320 150 S520 80 640 160 S860 110 1000 170 L1000 400Z" fill="#D99A82"/></svg></div>
+      <div class="medio mover"><svg viewBox="0 0 1000 400" preserveAspectRatio="none">
+        <path filter="url(#papel)" d="M0 400 L0 250 C100 190 200 235 330 200 S560 150 700 210 S900 190 1000 235 L1000 400Z" fill="#B87A68"/>
+        <g fill="#7C5A4B" filter="url(#papel)"><ellipse cx="130" cy="222" rx="12" ry="40"/><ellipse cx="410" cy="190" rx="11" ry="38"/><ellipse cx="660" cy="182" rx="13" ry="42"/><ellipse cx="900" cy="205" rx="11" ry="36"/></g></svg></div>
+      <div class="suelo mover"><svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <path filter="url(#papel)" d="M0 200 L0 60 C150 25 300 85 450 55 S750 30 1000 65 L1000 200Z" fill="url(#pasto)"/></svg></div>
+
+      <!-- Escena 1: el narrador bajo el árbol -->
+      <div id="rincon" class="mover">
+        <svg viewBox="0 0 200 300" aria-hidden="true">
+          <g filter="url(#papel)"><rect x="80" y="110" width="26" height="190" fill="#6B4A35"/></g>
+          <g filter="url(#papel)"><circle cx="90" cy="70" r="58" fill="#5E7439"/><circle cx="52" cy="92" r="36" fill="#7D8F4A"/><circle cx="128" cy="88" r="36" fill="#7D8F4A"/><circle cx="92" cy="40" r="32" fill="#8FA256"/></g>
+          <g filter="url(#papel)"><rect x="128" y="236" width="30" height="46" rx="12" fill="#C0502F"/><circle cx="142" cy="224" r="13" fill="#E3B27F"/><path d="M129 222 Q142 202 156 222Z" fill="#4A3426"/>
+          <rect x="150" y="274" width="46" height="12" rx="6" fill="#5F5148"/><rect x="190" y="270" width="9" height="20" rx="3" fill="#3B2A1A"/></g>
+          <g filter="url(#papel)" transform="rotate(-12 170 250)"><rect x="158" y="238" width="30" height="22" rx="2" fill="#FFF6E0"/><path d="M162 245h22M162 250h22M162 255h16" stroke="#C9B48A" stroke-width="1.4"/></g>
+        </svg>
+        <button class="diana off" id="dNota" style="left:88%;top:81%" aria-label="Tocar el cuaderno del narrador"></button>
+      </div>
+
+      <svg id="mirada" aria-hidden="true"><line id="linea" stroke="#F5C542" stroke-width="3.5" stroke-dasharray="2 9" stroke-linecap="round" opacity="0"/></svg>
+
+      <!-- El burro, tomado de la referencia: papel taupe, interior crema, pezuñas oscuras, copete y cola con mechón -->
+      <div id="etiqueta" class="etiqueta" aria-live="polite"></div>
+
+      <div id="burro">
+        <div id="cuerpo">
+          <svg viewBox="0 0 300 260" aria-label="Un burro">
+            <ellipse cx="128" cy="246" rx="100" ry="7" fill="rgba(40,25,15,.22)"/>
+
+            <g class="pose pose-pie">
+              <path filter="url(#papel)" d="M52 124 C20 130 12 160 22 188" stroke="#7E6A5F" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <path filter="url(#papel)" d="M22 184 C9 190 6 214 17 228 C31 217 34 196 22 184Z" fill="#5A4034"/>
+              <g filter="url(#papel)" fill="#8A7569"><path d="M72 150 L98 150 L96 226 L78 226Z"/><path d="M200 150 L224 150 L226 224 L208 224Z"/></g>
+              <g filter="url(#papel)" fill="#4B3429"><rect x="75" y="224" width="24" height="12" rx="5"/><rect x="205" y="222" width="24" height="12" rx="5"/></g>
+              <g filter="url(#papel)" fill="#9E8779"><ellipse cx="125" cy="130" rx="90" ry="52"/><path d="M168 100 L206 36 L254 72 L212 140Z"/></g>
+              <g filter="url(#papel)" fill="#9E8779"><path d="M100 150 L126 150 L122 228 L104 228Z"/><path d="M172 150 L198 150 L194 230 L176 230Z"/></g>
+              <g filter="url(#papel)" fill="#4B3429"><rect x="101" y="226" width="24" height="12" rx="5"/><rect x="173" y="228" width="24" height="12" rx="5"/></g>
+            </g>
+
+            <g class="pose pose-sent">
+              <path filter="url(#papel)" d="M52 212 C26 214 14 226 8 240" stroke="#7E6A5F" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <path filter="url(#papel)" d="M10 236 C-3 236 -6 250 4 256 C15 252 19 242 10 236Z" fill="#5A4034"/>
+              <g filter="url(#papel)" fill="#8A7569"><path d="M166 150 L190 150 L188 228 L170 228Z"/></g>
+              <g filter="url(#papel)" fill="#4B3429"><rect x="168" y="226" width="24" height="12" rx="5"/></g>
+              <g filter="url(#papel)" fill="#9E8779"><ellipse cx="98" cy="196" rx="60" ry="46"/><ellipse cx="142" cy="136" rx="50" ry="84" transform="rotate(20 142 136)"/><path d="M150 96 L200 24 L242 56 L190 126Z"/></g>
+              <g filter="url(#papel)"><path d="M110 216 L172 226 L170 242 L106 240Z" fill="#8F7A6D"/><rect x="166" y="224" width="16" height="18" rx="6" fill="#4B3429"/></g>
+              <g filter="url(#papel)" fill="#9E8779"><path d="M188 150 L214 150 L212 230 L194 230Z"/></g>
+              <g filter="url(#papel)" fill="#4B3429"><rect x="190" y="228" width="24" height="12" rx="5"/></g>
+            </g>
+
+            <!-- cabeza de perfil (compartida por las dos poses) -->
+            <g id="cab">
+              <ellipse filter="url(#papel)" cx="-26" cy="-50" rx="14" ry="34" transform="rotate(-24 -26 -50)" fill="#8A7569"/>
+              <g filter="url(#papel)"><ellipse cx="-8" cy="-52" rx="15" ry="36" transform="rotate(-8 -8 -52)" fill="#9E8779"/></g>
+              <g filter="url(#papel)"><ellipse cx="-8" cy="-50" rx="8.5" ry="26" transform="rotate(-8 -8 -50)" fill="#F1DFC8"/></g>
+              <ellipse filter="url(#papel)" cx="0" cy="0" rx="40" ry="31" fill="#9E8779"/>
+              <ellipse filter="url(#papel)" cx="34" cy="14" rx="24" ry="18" fill="#F1DFC8"/>
+              <ellipse cx="46" cy="10" rx="3.4" ry="5" transform="rotate(-15 46 10)" fill="#4B3429"/>
+              <ellipse cx="8" cy="-6" rx="5.5" ry="8" fill="#4B3429"/>
+              <path filter="url(#papel)" d="M-6 -30 C-14 -44 -4 -48 -2 -36Z M2 -30 C4 -46 14 -44 8 -32Z" fill="#4B3429"/>
+              <g id="puesto" filter="url(#papel)">
+                <ellipse cx="-2" cy="-32" rx="48" ry="9" fill="#D9B26A"/>
+                <path d="M-26 -34 Q-24 -66 -2 -66 Q22 -66 24 -34Z" fill="#E6C47E"/>
+                <rect x="-26" y="-43" width="50" height="8" fill="#8B4A2B"/>
+              </g>
+            </g>
+          </svg>
+          <button class="diana off" id="dOjo" style="left:79%;top:22%" aria-label="Ojo del burro"></button>
+          <button class="diana off" id="dBoca" style="left:92.7%;top:33.5%" aria-label="Hacer que el burro resople"></button>
+        </div>
+      </div>
+
+      <div id="sombrero">
+        <svg viewBox="0 0 100 56" aria-label="Sombrero de zagal"><g filter="url(#papel)">
+          <ellipse cx="50" cy="42" rx="48" ry="12" fill="#D9B26A"/><path d="M22 40 Q24 8 50 8 Q76 8 78 40Z" fill="#E6C47E"/><rect x="23" y="29" width="54" height="9" fill="#8B4A2B"/></g></svg>
+      </div>
+
+      <div id="flauta">
+        <svg viewBox="0 0 190 40" aria-label="Una flauta"><g filter="url(#papel)">
+          <rect x="2" y="8" width="186" height="24" rx="12" fill="#F5C542"/><rect x="2" y="22" width="186" height="10" rx="5" fill="#E0A82F"/>
+          <g fill="#3B2A1A"><circle cx="50" cy="19" r="5"/><circle cx="82" cy="19" r="5"/><circle cx="114" cy="19" r="5"/><circle cx="146" cy="19" r="5"/></g></g>
+        </svg>
+        <button class="diana off" id="dFlauta" style="left:50%;top:50%" aria-label="Flauta"></button>
+      </div>
+
+      <div id="cierre">
+        <div>
+          <h2>Sonó la flauta.</h2>
+          <p>Acabas de recorrer un poema sin leerlo. Todo lo que hiciste estaba escrito en él.</p>
+          <button class="boton" id="repetir" type="button">Hacerlo de nuevo, con el poema</button>
+        </div>
+      </div>
+    </section>
+    <div id="puntos" aria-hidden="true"></div>
+  </div>
+
+  <section id="texto">
+    <h1>El burro flautista · Tomás de Iriarte</h1>
+    <div id="estrofa" aria-live="polite"></div>
+  </section>
+</div>
+
+<!-- Poema completo como texto real, legible por lectores de pantalla -->
+<section id="poema-completo" role="dialog" aria-modal="true" aria-labelledby="pc-titulo" hidden tabindex="-1">
+  <div class="pc-caja">
+    <button type="button" id="cerrarPoema" class="boton-barra">Cerrar</button>
+    <h2 id="pc-titulo">El burro flautista</h2>
+    <!-- TODO (memoria): citar aquí la edición exacta usada como fuente del texto -->
+    <p class="pc-autor">Tomás de Iriarte, <i>Fábulas literarias</i> (1782). Texto de dominio público.</p>
+    <div id="pc-texto">
+      <p>Esta fabulilla,<br>
+      salga bien o mal,<br>
+      me ha ocurrido ahora<br>
+      por casualidad.</p>
+      <p>Cerca de unos prados<br>
+      que hay en mi lugar,<br>
+      pasaba un borrico<br>
+      por casualidad.</p>
+      <p>Una flauta en ellos<br>
+      halló, que un zagal<br>
+      se dejó olvidada<br>
+      por casualidad.</p>
+      <p>Acercóse a olerla<br>
+      el dicho animal,<br>
+      y dio un resoplido<br>
+      por casualidad.</p>
+      <p>En la flauta el aire<br>
+      se hubo de colar,<br>
+      y sonó la flauta<br>
+      por casualidad.</p>
+      <p>«¡Oh!», dijo el borrico,<br>
+      «¡qué bien sé tocar!<br>
+      ¡Y dirán que es mala<br>
+      la música asnal!»</p>
+      <p>Sin reglas del arte,<br>
+      borriquitos hay<br>
+      que una vez aciertan<br>
+      por casualidad.</p>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
